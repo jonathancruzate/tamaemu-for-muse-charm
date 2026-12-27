@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@custom-variant charm (&:where([data-hatch-target="charm"], [data-hatch-target="charm"] *));
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+/* Dark only, true black ground: the Charm panel is AMOLED and the shell
+   carries the color. Device accent is dusty rose #dbb6bd. */
+:root {
+  color-scheme: dark only;
+  --bg: #000000;
+  --surface: #14171c;
+  --text: #f4f1f2;
+  --dim: #b9aeb2;
+  --border: #2b3038;
+  --accent: #dbb6bd;
+  --on-accent: #2a1a1e;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html,
+body {
+  background: #000;
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+/* Status pill reveal: a short drop-in from under the camera notch. */
+@keyframes status-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes status-pill-in {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Cross-Charm Material 3 Expressive Wear OS button roles, mapped to the
+   device-tuned 480 stage: filled stadium 96 tall, compact stadium 64,
+   circular icon 64, list row 112, one 14px gap. Pressed and selected
+   states morph toward a squarer corner with springy feedback. The game
+   hint arcs are the named reference exception and keep their geometry;
+   only their pressed brighten/thicken/glow is unified here in spirit. */
+.charm-filled,
+.charm-compact,
+.charm-icon,
+.charm-row,
+.charm-status {
+  transition:
+    border-radius 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease,
+    transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+.charm-filled { border-radius: 48px; }
+.charm-filled:active { border-radius: 28px; transform: scale(0.985); }
+.charm-compact { border-radius: 32px; }
+.charm-compact:active { border-radius: 20px; transform: scale(0.985); }
+.charm-compact[aria-pressed="true"] { border-radius: 20px; }
+.charm-compact[aria-pressed="true"]:active { border-radius: 14px; }
+.charm-icon { border-radius: 50%; }
+.charm-icon:active { border-radius: 20px; transform: scale(0.96); }
+.charm-row { border-radius: 56px; }
+.charm-row:active { border-radius: 28px; transform: scale(0.99); }
+.charm-row[aria-pressed="true"] { border-radius: 20px; }
+.charm-row[aria-pressed="true"]:active { border-radius: 14px; }
+.charm-status { border-radius: 48px; }
+.charm-status:active { border-radius: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .charm-filled,
+  .charm-compact,
+  .charm-icon,
+  .charm-row,
+  .charm-status {
+    transition: none;
+  }
+  .charm-filled:active,
+  .charm-compact:active,
+  .charm-icon:active,
+  .charm-row:active {
+    transform: none;
+  }
+}

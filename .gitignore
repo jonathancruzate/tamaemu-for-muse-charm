@@ -1,0 +1,49 @@
+# Dependencies and caches
+node_modules/
+.bun-cache/
+
+# Build output
+client/dist/
+client/dist-cvm/
+server/dist/
+.space-build/
+.space-build-cvm/
+.space-build-cloudflare/
+*.tsbuildinfo
+*.tsbuildinfo.client
+*.tsbuildinfo.server
+
+# Local data: never commit a ROM, save, or database
+app.db
+app.db-shm
+app.db-wal
+blobs/
+audits/
+.harness/
+*.bin
+*.rom
+*.sav
+*.tamasave
+*.gb
+*.gbc
+tamaemu-save.json
+
+# Vendored emulator core: vendor it locally if you must, never commit it
+# here. This repo ships no emulator. (See README, "Vendoring the
+# emulator core", and NOTICE.md for the GPL-3.0 obligations if you
+# distribute a build that includes one.)
+client/src/emu/*.wasm
+client/src/emu/*.mjs
+client/src/emu/wasmBase64.ts
+emu-src/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS/editor noise
+.DS_Store

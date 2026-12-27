@@ -1,0 +1,13 @@
+{
+  "description": "A Tamagotchi emulator shell for the Muse Charm: runs a user-supplied color Tamagotchi ROM with a separately vendored emulator core (none bundled) inside a Tamagotchi shell with A, B, and C buttons. Pauses on close and resumes on open by default, with a recoverable save backup.",
+  "entry": "client/dist/index.html",
+  "name": "TamaEmu",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "tamaemu-for-muse-charm",
+  "targets": [
+    "mobile",
+    "desktop",
+    "charm"
+  ]
+}
